@@ -46,10 +46,11 @@ public class GitHubService {
   public int checkContributionLevel(String githubUsername, LocalDate date) throws IOException {
     log.info("GitHub 기여도 확인 시작 - 사용자: {}, 날짜: {}", githubUsername, date);
 
-    String url = "https://github.com/" + githubUsername;
+    // 프로필 페이지는 잔디를 나중에 따로 불러오므로 첫 HTML에 칸이 없다. 잔디만 주는 주소를 쓴다.
+    String url = "https://github.com/users/" + githubUsername + "/contributions";
     Request request = new Request.Builder().url(url).build();
 
-    log.info("GitHub 프로필 요청 - URL: {}", url);
+    log.info("GitHub 잔디 요청 - URL: {}", url);
 
     try (Response response = okHttpClient.newCall(request).execute()) {
       if (!response.isSuccessful()) {
