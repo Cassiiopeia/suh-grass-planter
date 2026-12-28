@@ -1,0 +1,26 @@
+name: QA issue 7
+on:
+  push:
+    branches: [qa-evidence]
+permissions:
+  contents: read
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - name: Read both addresses with the service's selector
+        run: |
+          curl -fsSLo jsoup.jar https://repo1.maven.org/maven2/org/jsoup/jsoup/1.15.4/jsoup-1.15.4.jar
+          java -cp jsoup.jar issue-7/Calendar.java "$GITHUB_REPOSITORY_OWNER"
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/7-contribution-calendar-url
+          path: fix
+      - name: Compile the fixed code
+        working-directory: fix
+        run: chmod +x gradlew && ./gradlew compileJava --console=plain
